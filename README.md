@@ -28,6 +28,7 @@ We cover the vanilla setup here. If you want mods on top, our [Valheim mod guide
 * [Saves And Backups](#saves-and-backups)
 * [Stopping The Server Properly](#stopping-the-server-properly)
 * [Troubleshooting](#troubleshooting)
+* [Managing Your Server And Mods With The GameSpice App (Experimental)](#managing-your-server-and-mods-with-the-gamespice-app-experimental)
 * [Conclusion](#conclusion)
 * [See Also](#see-also)
 
@@ -386,6 +387,39 @@ Under systemd, `systemctl stop valheim` sends SIGINT if you set `KillSignal=SIGI
 
 **The world reverted after a crash.** You lost everything since the last save. Shorten `-saveinterval`, and make sure you are shutting down with `CTRL` + `C`.
 
+## Managing Your Server And Mods With The GameSpice App (Experimental)
+[**GameSpice**](https://gamespice.net) is our **open source** gaming platform (games, mods, servers and addons), and the [GameSpice App](https://gamespice.net/app) is its desktop home for Windows, Linux and macOS. The source is on [GitHub](https://github.com/gamespice-platform/app) under GPL-3.0.
+
+**EXPERIMENTAL** - The app is partially tested and only some games have been tried. Use it next to your usual tools, not instead of them.
+
+**Install** - On Linux, run this (no root needed). On Windows and macOS, download the installer from the [releases page](https://github.com/gamespice-platform/app/releases).
+
+```bash
+curl -fsSL https://gamespice.net/install.sh | sh
+```
+
+| Feature | What it does for this server |
+| ------- | ---- |
+| Server browser | Shows players and latency measured from your own machine. Valheim servers answer the standard Steam (A2S) query. |
+| RCON | The app has one, but Valheim has no built-in RCON, so it does not apply here. |
+| Mods | Valheim is in the app's supported list. BepInEx plugins go to `BepInEx/plugins`, with `BepInEx/patchers` and `BepInEx/config` also known to it. |
+
+**Installing mods** - Install BepInEx on the server first, as our [Valheim mod guide](https://moddingcommunity.com/blog/how-to-install-mods-in-valheim/) covers. Then:
+
+1. Download the mod from [Thunderstore](https://thunderstore.io/c/valheim/) or [Nexus Mods](https://www.nexusmods.com/valheim) in your browser. The app does not download from either itself.
+2. Drag the archive onto the app window (or use the import dialog). It is added to the library as a local mod.
+3. Add it to a sandbox, enable it, check the order and deploy.
+
+![GameSpice App importing a mod archive](https://raw.githubusercontent.com/modcommunity/how-to-setup-servers-in-valheim/main/images/gamespice-import-mod.webp)
+
+![GameSpice App imported mods list](https://raw.githubusercontent.com/modcommunity/how-to-setup-servers-in-valheim/main/images/gamespice-local-mods.webp)
+
+![GameSpice App sandboxes](https://raw.githubusercontent.com/modcommunity/how-to-setup-servers-in-valheim/main/images/gamespice-sandboxes.webp)
+
+The app's Valheim rules are untested, and pointing a sandbox at a dedicated server folder (rather than your client) is untested too. Mods that must exist on both sides still need installing on the clients.
+
+Found a bug? Please report it in the [issue tracker](https://github.com/gamespice-platform/app/issues).
+
 ## Conclusion
 A Valheim server is one of the friendlier ones to set up. Pull app **896660** with SteamCMD, copy the start script, put your name, port, world and password on the command line, and run it.
 
@@ -399,7 +433,7 @@ If you plan on adding mods later, our [Valheim mod guide](https://moddingcommuni
 * [SteamCMD documentation](https://developer.valvesoftware.com/wiki/SteamCMD)
 * [Valheim Modding Discord](https://discord.gg/RBq2mzeu4z)
 * [Valheim Modding Wiki](https://github.com/Valheim-Modding/Wiki/wiki)
-* [TMC App](https://github.com/modcommunity/tmc-app) - Our own app, with a server browser, live latency graphs and RCON. It also manages Valheim mods, which our [Valheim mod guide](https://moddingcommunity.com/blog/how-to-install-mods-in-valheim/) covers. Open source under GPL-3.0 and in very early development, so trying it or leaving feedback is genuinely appreciated.
+* [GameSpice App](https://gamespice.net/app) - Our own open source app, with a server browser showing live latency and Valheim mod management, which our [Valheim mod guide](https://moddingcommunity.com/blog/how-to-install-mods-in-valheim/) covers. Experimental and partially tested, so feedback is genuinely appreciated.
 
 We keep this guide as current as we can, but Valheim and its server tooling change over time. If an instruction here no longer matches what you are seeing, please report it or open a [pull request](https://github.com/modcommunity/how-to-setup-servers-in-valheim/pulls) on this guide's GitHub repository.
 
